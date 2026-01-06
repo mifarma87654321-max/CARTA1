@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta Virtual</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(to bottom, #fbc2eb, #a6c1ee);
+    text-align: center;
+  }
+
+  .container {
+    padding: 40px;
+  }
+
+  h1 {
+    color: #8e0038;
+    margin-bottom: 20px;
+  }
+
+  .carta {
+    font-size: 20px;
+    color: #333;
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,0.88);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    min-height: 260px;
+    text-align: left;
+    white-space: pre-line;
+  }
+
+  img {
+    width: 220px;
+    border-radius: 15px;
+    margin: 15px;
+  }
+
+  .boton-musica {
+    margin: 20px;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 20px;
+    border: none;
+    background: #c2185b;
+    color: white;
+    cursor: pointer;
+  }
+
+  .boton-musica:hover {
+    background: #a01448;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="audio" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>💌 Querida persona especial 💌</h1>
+  <p>Esta carta fue creada solo para ti.</p>
+
+  <!-- Botón de música -->
+  <button class="boton-musica" onclick="toggleAudio()">
+    🎵 Reproducir música
+  </button>
+
+  <br>
+
+  <img src="imagen1.jpg">
+  <img src="imagen2.jpg">
+
+  <div class="carta" id="texto"></div>
+</div>
+
+<script>
+const texto = `✨💖 Te lo prometo, 💖✨ 
+
+🕊️ voy a cuidar de tu corazón con paciencia infinita 🌱,
+✨ con respeto sincero 💫
+y con una ternura que abrace sin herir 🌙.
+
+📖✨ Quiero aprender a leerte despacio 🌿,
+🤫🌙 entender tus silencios,
+😊✨ celebrar tus sonrisas
+y estar cuando necesites calma 🕊️🍃.
+
+⏳💖 Quiero cuidarte sin prisas,
+sin exigencias 🌱,
+sin intentar cambiarte 🌈,
+solo acompañarte siendo yo mismo ✨.
+
+🛡️💫 Que sientas seguridad a mi lado,
+✨ que sepas que tu corazón está a salvo,
+🌙 y que nunca tengas que esconder lo que sientes 🍃.
+
+🛤️💖 No te prometo un camino perfecto,
+✨ pero sí uno lleno de honestidad 🌱,
+de detalles pequeños 🎁
+y de un cariño que se elige cada día ☀️💫.`;
+
+let i = 0;
+const velocidad = 35;
+
+function escribir() {
+  if (i < texto.length) {
+    document.getElementById("texto").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escribir, velocidad);
+  }
+}
+
+escribir();
+
+// Control de música
+function toggleAudio() {
+  const audio = document.getElementById("audio");
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
+  }
+}
+</script>
+
+</body>
+</html>
